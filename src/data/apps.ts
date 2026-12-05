@@ -134,7 +134,8 @@ export const apps: StoreAppSource[] = [
     repositoryUrl: "https://github.com/eirasdevx/kgba",
     downloadUrl: "https://drive.google.com/file/d/13Nr8jhhjHrab9mY7DnRcTWGxINx_Db4t/view?usp=sharing",
     featured: false,
-    screenshots: [],
+    screenshots: ["/screenshots/kgba/01.webp", "/screenshots/kgba/02.webp", "/screenshots/kgba/03.webp", "/screenshots/kgba/04.webp"],
+    screenshotOrientation: "portrait",
     artwork: { glyph: "grid", tone: "light" },
     features: {
       es: ["Núcleo ARM7TDMI propio, ARM y Thumb", "BIOS propia en Kotlin, sin archivos externos", "Controles táctiles editables y mando físico", "10 estados guardados por juego y rebobinado", "Cable link por red local o Bluetooth", "Reloj, sensor solar, giroscopio y vibración del cartucho"],
@@ -172,7 +173,8 @@ export const apps: StoreAppSource[] = [
     repositoryUrl: "https://github.com/eirasdevx/knds",
     downloadUrl: "https://drive.google.com/file/d/1H5kKq9Xdnl2bmQyrgZ35OymJgQVUryqW/view?usp=sharing",
     featured: false,
-    screenshots: [],
+    screenshots: ["/screenshots/knds/01.webp", "/screenshots/knds/02.webp", "/screenshots/knds/03.webp", "/screenshots/knds/04.webp"],
+    screenshotOrientation: "portrait",
     artwork: { glyph: "grid", tone: "light" },
     features: {
       es: ["Núcleo melonDS por JNI, con JIT ARM64", "Biblioteca desde tu carpeta, con nombres y carátulas", "10 estados guardados por juego con miniatura", "Trucos Action Replay", "Micrófono real o ranura para soplar", "Mando físico y teclado reasignables"],
