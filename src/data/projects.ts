@@ -374,6 +374,67 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "reelus",
+    appSlug: "reelus",
+    type: { es: "App de fotografía · Android y web", en: "Photo app · Android and web" },
+    summary: {
+      es: "Una cámara de carrete para grupos, con app Android nativa y app web sobre el mismo backend: se dispara ahora y se revela todo junto después.",
+      en: "A film camera for groups, with a native Android app and a web app on the same backend: shoot now, reveal everything together later.",
+    },
+    layout: "wide",
+    tone: "dark",
+    caseStudy: {
+      es: {
+        problem:
+          "Las fotos del móvil se ven, se juzgan y se olvidan en segundos, y los álbumes compartidos se llenan de repeticiones. Falta la expectación del carrete: no saber cómo ha salido hasta revelarlo, y verlo todos a la vez.",
+        goals: [
+          "Recrear el carrete compartido: disparos limitados y revelado en una fecha.",
+          "Que la cámara, la galería y los álbumes locales funcionen sin cuenta y sin conexión.",
+          "Ofrecer la misma experiencia en Android y en la web sin duplicar el backend.",
+        ],
+        architecture:
+          "Dos clientes sobre un mismo proyecto de Supabase (Auth, PostgreSQL, Storage y Realtime). La app Android está hecha en .NET MAUI 10 con MVVM, un motor fotográfico propio en SkiaSharp y SQLite para lo local. La web es una aplicación Next.js con App Router y TypeScript que sirve la presentación y una PWA instalable, con su propio revelado en canvas. Las reglas del carrete viven en funciones SQL y políticas de seguridad a nivel de fila.",
+        decisions: [
+          "Hacer cumplir el secreto del revelado en la base de datos, no en la interfaz.",
+          "Describir cada película como datos (color, grano, viñeta, fuga de luz, fecha) para aplicar la misma receta en Android y en la web.",
+          "Mantener la cámara y los álbumes locales fuera de la cuenta: solo se sube lo que el usuario comparte.",
+          "Subir las fotos con un identificador de captura derivado de la foto y el carrete, para que reintentar nunca duplique.",
+          "No usar nunca claves de servicio en los clientes.",
+        ],
+        challenges: [
+          "Aplicar los filtros en vivo sobre la vista previa nativa de la cámara en Android.",
+          "Que un carrete se cree, se una y se vea igual desde dos clientes con tecnologías distintas.",
+          "Subir fotos con mala cobertura mediante una cola sin conexión y reintentos.",
+        ],
+        nextSteps: ["Publicar la app en Google Play.", "Probar y publicar la versión de iOS."],
+      },
+      en: {
+        problem:
+          "Phone photos are seen, judged and forgotten in seconds, and shared albums fill up with retakes. The anticipation of film is gone: not knowing how a shot came out until it is developed, and seeing it all together.",
+        goals: [
+          "Recreate the shared roll: limited shots and a reveal on a set date.",
+          "Make the camera, gallery and local albums work with no account and no connection.",
+          "Offer the same experience on Android and the web without duplicating the backend.",
+        ],
+        architecture:
+          "Two clients on a single Supabase project (Auth, PostgreSQL, Storage and Realtime). The Android app is built with .NET MAUI 10 and MVVM, a custom SkiaSharp photo engine and SQLite for local data. The web is a Next.js App Router application in TypeScript that serves the landing page and an installable PWA, with its own canvas development engine. Roll rules live in SQL functions and row-level security policies.",
+        decisions: [
+          "Enforce the secrecy of the reveal in the database, not in the interface.",
+          "Describe each film as data (colour, grain, vignette, light leak, date) so the same recipe applies on Android and the web.",
+          "Keep the camera and local albums outside the account: only what the user shares is uploaded.",
+          "Upload photos with a capture id derived from the photo and the roll, so retrying never duplicates.",
+          "Never ship service keys in the clients.",
+        ],
+        challenges: [
+          "Applying live filters on the native camera preview on Android.",
+          "Making a roll be created, joined and seen the same way from two clients built on different stacks.",
+          "Uploading photos on poor coverage through an offline queue and retries.",
+        ],
+        nextSteps: ["Release the app on Google Play.", "Test and release the iOS version."],
+      },
+    },
+  },
+  {
     slug: "gameiras",
     appSlug: "gameiras",
     type: { es: "Plataforma de minijuegos", en: "Mini-game platform" },
