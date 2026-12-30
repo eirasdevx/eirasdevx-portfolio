@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { navLinks, site } from "@/data/site";
 import { fmt, localePath, type Dictionary, type Locale } from "@/i18n";
 import { Arrow } from "@/components/ui/Arrow";
 import { Logo } from "@/components/ui/Logo";
+import { SectionLink } from "@/components/ui/SectionLink";
 
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
@@ -21,12 +21,12 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <SectionLink
                     href={localePath(lang, link.href)}
                     className="inline-flex min-h-10 items-center text-paper/70 transition-colors hover:text-paper"
                   >
                     {t.nav[link.key]}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
               <li>

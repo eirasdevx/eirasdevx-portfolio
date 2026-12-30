@@ -219,9 +219,9 @@ export const apps: StoreAppSource[] = [
   {
     id: "app-reelus",
     theme: { background: "#121010", surface: "#1e1a18", foreground: "#f4efe6", muted: "#b5aca0", accent: "#f2b705", accentText: "#1a1405" },
-    icon: "/app-icons/reelus.png",
+    icon: "/app-icons/reelus.svg",
     iconFullBleed: true,
-    logo: "/app-icons/reelus.png",
+    logo: "/app-icons/reelus.svg",
     logoBackground: "#121010",
     coverIcon: true,
     slug: "reelus",

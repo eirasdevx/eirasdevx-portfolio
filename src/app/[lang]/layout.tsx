@@ -48,7 +48,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    // data-scroll-behavior: page changes jump to the top; only in-page anchors scroll smoothly.
+    <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Lets CSS hide reveal-on-scroll content only when JS will reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

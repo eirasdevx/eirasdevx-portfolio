@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/data/site";
@@ -9,6 +8,7 @@ import type { Dictionary } from "@/i18n/dictionaries/es";
 import { cn } from "@/lib/utils";
 import { Arrow } from "@/components/ui/Arrow";
 import { Logo } from "@/components/ui/Logo";
+import { SectionLink } from "@/components/ui/SectionLink";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 function isActive(pathname: string, href: string) {
@@ -103,9 +103,9 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
         )}
         onMouseLeave={() => setHovered(null)}
       >
-        <Link href={localePath(lang, "/")} aria-label={t.homeAria} className="mr-1 grid size-10 place-items-center rounded-full text-ink">
+        <SectionLink href={localePath(lang, "/")} aria-label={t.homeAria} className="mr-1 grid size-10 place-items-center rounded-full text-ink">
           <Logo className="size-5" />
-        </Link>
+        </SectionLink>
         <div className="relative flex items-center">
           <span
             ref={indicatorRef}
@@ -113,7 +113,7 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
             className="absolute top-0 left-0 h-full rounded-full bg-ink opacity-0 transition-[transform,width,opacity] duration-500 ease-out-expo"
           />
           {navLinks.map((link, i) => (
-            <Link
+            <SectionLink
               key={link.href}
               href={localePath(lang, link.href)}
               ref={(el) => {
@@ -129,7 +129,7 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
               )}
             >
               {t[link.key]}
-            </Link>
+            </SectionLink>
           ))}
         </div>
       </nav>
@@ -137,10 +137,10 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
       {/* Mobile pill */}
       <div className="pointer-events-auto relative md:hidden">
         <div className="flex items-center gap-1 rounded-full bg-white p-1">
-          <Link href={localePath(lang, "/")} aria-label={t.homeAria} className="flex h-10 items-center gap-2 rounded-full pr-2 pl-3 text-ink">
+          <SectionLink href={localePath(lang, "/")} aria-label={t.homeAria} className="flex h-10 items-center gap-2 rounded-full pr-2 pl-3 text-ink">
             <Logo className="size-4" />
             <span className="font-display text-sm font-extrabold tracking-[-0.03em]">{site.name}</span>
-          </Link>
+          </SectionLink>
           <button
             ref={menuButtonRef}
             type="button"
@@ -167,8 +167,9 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
             <ul>
               {navLinks.map((link, i) => (
                 <li key={link.href}>
-                  <Link
+                  <SectionLink
                     href={localePath(lang, link.href)}
+                    onClick={() => setMenuOpen(false)}
                     aria-current={i === activeIndex ? "page" : undefined}
                     className={cn(
                       "flex min-h-12 items-center justify-between rounded-[1.25rem] px-4 font-display text-2xl font-bold tracking-[-0.04em]",
@@ -177,7 +178,7 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
                   >
                     {t[link.key]}
                     <Arrow className="text-base" />
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
@@ -204,12 +205,12 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
           </p>
         )}
         <LanguageSwitch lang={lang} label={t.language} className="hidden md:flex" />
-        <Link href={localePath(lang, "/contact")} className="btn btn-dark hidden md:inline-flex">
+        <SectionLink href={localePath(lang, "/contact")} className="btn btn-dark hidden ring-1 ring-white/20 md:inline-flex">
           {t.contact} <Arrow />
-        </Link>
-        <Link href={localePath(lang, "/contact")} aria-label={t.contact} className="grid size-12 place-items-center rounded-[14px] bg-ink text-lg text-paper md:hidden">
+        </SectionLink>
+        <SectionLink href={localePath(lang, "/contact")} aria-label={t.contact} className="grid size-12 place-items-center rounded-[14px] bg-ink text-lg text-paper ring-1 ring-white/20 md:hidden">
           <Arrow />
-        </Link>
+        </SectionLink>
       </div>
     </header>
   );

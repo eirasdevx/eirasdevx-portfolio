@@ -178,7 +178,8 @@
     background: #fff;
   }
   .btn-outline-dark {
-    border: 1px solid rgb(17 17 17 / 0.28);
+    /* Follows the app theme, so the outline also shows on dark pages. */
+    border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
     color: var(--color-ink);
   }
   .btn-outline-dark:hover {
@@ -516,6 +517,8 @@
   /* ── Horizontal gallery ───────────────────────────────────────────────────── */
   .snap-row {
     scroll-snap-type: x mandatory;
+    /* Same as the row's side padding: the first item lines up with the text. */
+    scroll-padding-inline: clamp(1rem, 2.6vw, 2.5rem);
     scrollbar-width: thin;
     scrollbar-color: rgb(17 17 17 / 0.3) transparent;
   }

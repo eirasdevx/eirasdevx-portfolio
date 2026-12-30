@@ -76,32 +76,42 @@ export function AppStore({ apps, lang, t, pageSize = 6, syncUrl = false, showFea
   const s = t.store;
   const [filters, setFilters] = useState<Filters>(DEFAULTS);
   const [pages, setPages] = useState(1);
+  const [urlRead, setUrlRead] = useState(false);
   const ids = useId();
 
   // Read initial filters from the URL once mounted.
   useEffect(() => {
     if (!syncUrl) return;
     const params = new URLSearchParams(window.location.search);
+    // Unknown values (old or mistyped links) fall back to the default.
+    const pick = <T extends string>(key: string, valid: string[], fallback: T) => {
+      const value = params.get(key);
+      return value !== null && valid.includes(value) ? (value as T) : fallback;
+    };
     const next: Filters = {
       q: params.get("q") ?? "",
-      category: (params.get("category") as Filters["category"]) ?? "all",
-      platform: params.get("platform") ?? "all",
-      status: (params.get("status") as Filters["status"]) ?? "all",
-      sort: (params.get("sort") as Sort) ?? DEFAULTS.sort,
+      category: pick("category", Object.keys(t.categories), DEFAULTS.category),
+      platform: pick("platform", apps.flatMap((a) => a.platforms), DEFAULTS.platform),
+      status: pick("status", Object.keys(t.statuses), DEFAULTS.status),
+      sort: pick("sort", Object.keys(s.sort), DEFAULTS.sort),
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from the URL
     setFilters(next);
-  }, [syncUrl]);
+    setUrlRead(true);
+  }, [syncUrl, apps, t, s]);
 
   useEffect(() => {
-    if (!syncUrl) return;
+    // Never write before the initial filters have been read, or they would be lost.
+    if (!syncUrl || !urlRead) return;
     const params = new URLSearchParams();
     (Object.keys(filters) as (keyof Filters)[]).forEach((key) => {
       if (filters[key] !== DEFAULTS[key]) params.set(key, filters[key]);
     });
     const qs = params.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [filters, syncUrl]);
+    const search = qs ? `?${qs}` : "";
+    if (search === window.location.search) return;
+    window.history.replaceState(null, "", window.location.pathname + search + window.location.hash);
+  }, [filters, syncUrl, urlRead]);
 
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) => {
     setFilters((f) => ({ ...f, [key]: value }));
