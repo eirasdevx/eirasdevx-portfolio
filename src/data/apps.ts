@@ -218,11 +218,11 @@ export const apps: StoreAppSource[] = [
   },
   {
     id: "app-reelus",
-    theme: { background: "#121010", surface: "#1e1a18", foreground: "#f4efe6", muted: "#b5aca0", accent: "#f2b705", accentText: "#1a1405" },
+    theme: { background: "#121010", surface: "#222222", foreground: "#f4efe6", muted: "#b5aca0", accent: "#f2b705", accentText: "#1a1405" },
     icon: "/app-icons/reelus.svg",
     iconFullBleed: true,
     logo: "/app-icons/reelus.svg",
-    logoBackground: "#121010",
+    logoBackground: "#222222",
     coverIcon: true,
     slug: "reelus",
     name: "ReelUs",
@@ -244,7 +244,8 @@ export const apps: StoreAppSource[] = [
     repositoryUrl: "https://github.com/eirasdevx/reelus",
     downloadUrl: "https://github.com/eirasdevx/reelus/releases/download/v1.2/ReelUs-1.2.apk",
     featured: true,
-    screenshots: [],
+    screenshots: ["/screenshots/reelus/01.webp", "/screenshots/reelus/02.webp", "/screenshots/reelus/03.webp", "/screenshots/reelus/04.webp", "/screenshots/reelus/05.webp"],
+    screenshotOrientation: "portrait",
     artwork: { glyph: "lens", tone: "dark" },
     features: {
       es: ["Carretes compartidos con código de 6 y revelado por fecha", "30 disparos por persona, sin repetir ni borrar", "17 películas, 3 objetivos y 5 estilos con revelado propio", "Fecha impresa con 6 formatos", "Cámara, galería y álbumes locales sin cuenta ni conexión", "App Android y web conectadas al mismo backend"],
