@@ -240,7 +240,7 @@ export const apps: StoreAppSource[] = [
     technologies: [".NET MAUI", "C#", "SkiaSharp", "Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PWA"],
     status: "beta",
     version: "1.2",
-    websiteUrl: "https://reelus.netlify.app/",
+    websiteUrl: "https://reelus.eirasdevx.com/",
     repositoryUrl: "https://github.com/eirasdevx/reelus",
     downloadUrl: "https://github.com/eirasdevx/reelus/releases/download/v1.2/ReelUs-1.2.apk",
     featured: true,
